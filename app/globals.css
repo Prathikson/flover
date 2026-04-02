@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --f-body: 'Red Hat Display', sans-serif;
+  --f-serif: 'Cormorant Garamond', serif;
+}
+
+/* FIX 1: Prevent global horizontal overflow */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light weights for the high-end feel */
+h1, h2, h3 {
+  @apply font-sans font-light tracking-[0.05em] uppercase;
+}
+
+.serif-italic {
+  @apply font-serif italic font-light;
+}
+
+/* ─── Modern 20px Rounded Notch ─── */
+.cliover-notch {
+  @apply absolute bottom-[-1px] left-[-1px] bg-white z-20 flex items-center;
+  width: 260px;
+  height: 90px;
+  border-top-right-radius: 20px;
+  padding-left: 40px;
+  box-shadow: 10px -10px 30px rgba(0,0,0,0.02);
+  /* FIX 2: Ensure the notch itself doesn't allow its children to bleed */
+}
+
+.cliover-notch::before {
+  content: "";
+  @apply absolute left-0 top-[-40px] w-[40px] h-[40px];
+  background: radial-gradient(circle at 100% 0%, transparent 40px, #ffffff 41px);
+}
+
+.cliover-notch::after {
+  content: "";
+  @apply absolute bottom-0 right-[-40px] w-[40px] h-[40px];
+  background: radial-gradient(circle at 100% 0%, transparent 40px, #ffffff 41px);
+}
+
+/* UI Elements */
+.custom-cursor-dot {
+  @apply fixed top-0 left-0 w-2 h-2 bg-ink rounded-full pointer-events-none z-[999] mix-blend-difference;
+}
+
+.image-mask-reveal {
+  @apply overflow-hidden transition-all duration-1000 ease-out;
+  clip-path: inset(100% 0 0 0);
+}
+
+.image-mask-reveal.visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ─── Stats Marquee ─── */
+/* FIX 3: Ensure the container of the track is hidden */
+.marquee-container {
+  @apply overflow-hidden w-full;
+}
+
+@keyframes marquee-luxury {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-luxury-track {
+  display: flex;
+  width: max-content; /* Ensure the track defines its own width */
+  animation: marquee-luxury 30s linear infinite;
+}
+
+/* ─── FAQ Interactions ─── */
+.faq-line {
+  @apply w-full border-b border-black/10 py-10 md:py-16 transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)];
+}
+
+.faq-line:hover {
+  @apply border-black/40 px-4 md:px-8;
+}
+
+.faq-answer {
+  @apply overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)];
+  max-height: 0;
+}
+
+.faq-line.active .faq-answer {
+  max-height: 500px; /* Increased slightly to prevent clipping */
+  @apply mt-8;
+}
+
+.faq-plus {
+  @apply relative w-6 h-6 flex items-center justify-center transition-transform duration-700;
+}
+
+.faq-line.active .faq-plus {
+  @apply rotate-45;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.apple-shimmer {
+  background-color: #ededed;
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+}
