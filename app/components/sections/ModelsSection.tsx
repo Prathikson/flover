@@ -10,35 +10,28 @@ if (typeof window !== "undefined") {
 }
 
 const MODELS = [
-  { id: 1, name: "Sasha V.", image: "/images/blonde.webp", tag: "PART OF THE MEMBERSHIP" },
-  { id: 2, name: "Julian K.", image: "/images/men2.webp", tag: "PART OF THE MEMBERSHIP" },
-  { id: 3, name: "Elena R.", image: "/images/brru.webp", tag: "PART OF THE MEMBERSHIP" },
-  { id: 4, name: "Marcus T.", image: "/images/men3.webp", tag: "PART OF THE MEMBERSHIP" },
-  { id: 5, name: "Sophia L.", image: "/images/purple.webp", tag: "PART OF THE MEMBERSHIP" },
-  { id: 6, name: "David O.", image: "/images/men1.webp", tag: "PART OF THE MEMBERSHIP" },
+  { id: 1, name: "Sasha V.", image: "/images/blonde.webp", tag: "REPRESENTED / PARIS" },
+  { id: 2, name: "Julian K.", image: "/images/men2.webp", tag: "MAIN BOARD / NYC" },
+  { id: 3, name: "Elena R.", image: "/images/brru.webp", tag: "COUTURE / LONDON" },
+  { id: 4, name: "Marcus T.", image: "/images/men3.webp", tag: "NEW FACE / MILAN" },
+  { id: 5, name: "Sophia L.", image: "/images/purple.webp", tag: "EDITORIAL / TOKYO" },
+  { id: 6, name: "David O.", image: "/images/men1.webp", tag: "SPECIAL BOOK / SEOUL" },
 ];
 
 const INFINITE_LIST = [...MODELS, ...MODELS];
 
-// --- Helper Component for Next.js Image ---
 const CardImage = ({ src, alt, priority }: { src: string; alt: string; priority: boolean }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-
   return (
-    <div className={`relative w-full h-full transition-colors duration-500 ${!isLoaded ? "apple-shimmer" : "bg-white"}`}>
+    <div className={`relative w-full h-full transition-colors duration-700 ${!isLoaded ? "bg-zinc-100" : "bg-white"}`}>
       <Image
         src={src}
         alt={alt}
-        fill // This fixes your width/height error
-        priority={priority} // Makes the first few images load instantly
-        sizes="(max-width: 768px) 100vw, 420px" // Tells the browser what size to expect
+        fill
+        priority={priority}
+        sizes="(max-width: 768px) 75vw, 420px"
         onLoad={() => setIsLoaded(true)}
-        className={`
-          inner-parallax-img absolute inset-0 w-[140%] h-full object-cover grayscale-[0.2] group-hover:grayscale-0 
-          transition-opacity duration-1000 ease-out
-          ${isLoaded ? "opacity-100" : "opacity-0"}
-        `}
-        style={{ left: "-20%" }} // Keeps your parallax offset
+        className={`inner-parallax-img absolute inset-0 w-[140%] h-full object-cover transition-all duration-1000 ease-out ${isLoaded ? "opacity-100" : "opacity-0"}`}
       />
     </div>
   );
@@ -49,81 +42,91 @@ export default function FloverUltimateSection() {
   const proxyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const cards = gsap.utils.toArray(".flover-card") as HTMLElement[];
-    const cardWidth = 420;
-    const gap = 160;
-    const totalItemWidth = cardWidth + gap;
-    const loopBoundary = MODELS.length * totalItemWidth;
-
-    gsap.set(cards, { x: (i) => i * totalItemWidth });
-
-    const updatePosition = (dragX: number) => {
-      cards.forEach((card, i) => {
-        const rawX = (i * totalItemWidth) + dragX;
-        const x = gsap.utils.wrap(-totalItemWidth, loopBoundary - totalItemWidth, rawX);
-        const screenCenter = window.innerWidth / 2;
-        const cardCenter = x + cardWidth / 2;
-        const dist = cardCenter - screenCenter;
-        const yOffset = (Math.pow(dist, 2) / 3500); 
-        const rotation = dist / 35;
-
-        gsap.set(card, {
-          x: x,
-          y: yOffset - 120,
-          rotation: rotation,
-          zIndex: Math.round(1000 - Math.abs(dist)),
-        });
-
-        const img = card.querySelector(".inner-parallax-img");
-        if (img) {
-          gsap.set(img, {
-            x: -dist * 0.12,
-            scale: 1.15
-          });
-        }
-      });
+    const handleResize = () => {
+      window.location.reload();
     };
 
-    const drag = Draggable.create(proxyRef.current, {
-      type: "x",
-      trigger: containerRef.current,
-      inertia: true,
-      onDrag: function() { updatePosition(this.x); },
-      onThrowUpdate: function() { updatePosition(this.x); }
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray(".flover-card") as HTMLElement[];
+      const isMobile = window.innerWidth < 768;
+      const cardWidth = isMobile ? window.innerWidth * 0.75 : 420;
+      const gap = isMobile ? 40 : 160;
+      const totalItemWidth = cardWidth + gap;
+      const loopBoundary = MODELS.length * totalItemWidth;
+
+      gsap.set(cards, { x: (i) => i * totalItemWidth });
+
+      const updatePosition = (dragX: number) => {
+        cards.forEach((card, i) => {
+          const rawX = (i * totalItemWidth) + dragX;
+          const x = gsap.utils.wrap(-totalItemWidth, loopBoundary - totalItemWidth, rawX);
+          const screenCenter = window.innerWidth / 2;
+          const cardCenter = x + cardWidth / 2;
+          const dist = cardCenter - screenCenter;
+          const curveIntensity = isMobile ? 7000 : 4000;
+          const yOffset = (Math.pow(dist, 2) / curveIntensity); 
+          const rotation = dist / (isMobile ? 60 : 45);
+
+          gsap.set(card, {
+            x: x,
+            y: yOffset - (isMobile ? 40 : 80), // Adjusted to account for more top padding
+            rotation: rotation,
+            width: cardWidth,
+            zIndex: Math.round(1000 - Math.abs(dist)),
+          });
+
+          const img = card.querySelector(".inner-parallax-img");
+          if (img) {
+            gsap.set(img, { x: -dist * 0.08, scale: 1.1 });
+          }
+        });
+      };
+
+      if (proxyRef.current) {
+        Draggable.create(proxyRef.current, {
+          type: "x",
+          trigger: containerRef.current,
+          inertia: true,
+          onDrag: function() { updatePosition(this.x); },
+          onThrowUpdate: function() { updatePosition(this.x); }
+        });
+      }
+
+      window.addEventListener('resize', handleResize);
+      updatePosition(0);
     });
 
-    updatePosition(0);
-    return () => { if (drag[0]) drag[0].kill(); };
+    return () => {
+      ctx.revert();
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   return (
-    <section ref={containerRef} className="relative w-full h-[150vh] min-h-[1200px] overflow-hidden bg-[#FBFBFB] flex flex-col items-center justify-start py-40 cursor-grab active:cursor-grabbing select-none">
+    <section 
+      ref={containerRef} 
+      // INCREASED PADDING TOP (pt-40 md:pt-60)
+      className="relative w-full min-h-[110vh] md:h-[160vh] overflow-hidden bg-[#FBFBFB] flex flex-col items-center justify-start pt-40 md:pt-60 pb-24 md:pb-40 cursor-grab active:cursor-grabbing select-none"
+    >
       <div ref={proxyRef} className="invisible absolute h-0 w-0" />
 
-      <div className="absolute top-[35%] left-1/2 -translate-x-1/2 w-[220vw] h-[600px] border-t border-dashed border-black/[0.08] rounded-[100%] pointer-events-none" />
+      {/* Adjusted Curve position (top-[32%] md:top-[42%]) */}
+      <div className="absolute top-[32%] md:top-[42%] left-1/2 -translate-x-1/2 w-[300vw] md:w-[220vw] h-[400px] md:h-[600px] border-t border-solid border-black/[0.04] rounded-[100%] pointer-events-none" />
 
-      <div className="relative w-full h-[600px] flex items-center z-10">
+      {/* Carousel */}
+      <div className="relative w-full h-[550px] md:h-[650px] flex items-center z-10">
         {INFINITE_LIST.map((model, i) => (
-          <div key={`${model.id}-${i}`} className="flover-card absolute w-[420px] aspect-[4/5.8] bg-white rounded-[15px] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.1)] p-5 border border-black/[0.03] group overflow-visible">
+          <div key={`${model.id}-${i}`} className="flover-card absolute w-[280px] md:w-[420px] aspect-[4/5.6] bg-white rounded-[4px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)] p-2 md:p-3 border border-black/[0.02] group">
             <div className="relative w-full h-full flex flex-col items-center text-center">
-              <span className="text-[9px] font-black tracking-[0.3em] opacity-30 border border-black/5 px-4 py-1.5 rounded-full mb-8 uppercase">
+              <span className="text-[7px] md:text-[8px] font-black tracking-[0.4em] opacity-40 py-4 uppercase">
                 {model.tag}
               </span>
-              <div className="text-3xl mb-4 opacity-50 font-serif italic">✳</div>
-              <h3 className="text-5xl font-black tracking-tighter leading-none mb-8">{model.name}</h3>
+              <h3 className="text-xl md:text-4xl font-serif italic tracking-tight mb-6 md:mb-10 text-zinc-900">
+                {model.name}
+              </h3>
 
-              <div className="flex-1 w-full relative rounded-[15px] overflow-hidden bg-zinc-50 shadow-inner">
-                {/* Fixed Next.js Image usage */}
-                <CardImage 
-                    src={model.image} 
-                    alt={model.name} 
-                    priority={i < 3} // Only prioritize the first 3 images to save bandwidth
-                />
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
-                   <button className="bg-white/95 text-black px-10 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-xl hover:scale-105 transition-transform duration-300 backdrop-blur-md">
-                     Discover
-                   </button>
-                </div>
+              <div className="flex-1 w-full relative overflow-hidden bg-zinc-50">
+                <CardImage src={model.image} alt={model.name} priority={i < 2} />
               </div>
             </div>
           </div>
@@ -131,21 +134,21 @@ export default function FloverUltimateSection() {
       </div>
 
       {/* FOOTER SECTION */}
-      <div className="mt-auto mb-20 w-full flex flex-col items-center text-center pointer-events-none px-4">
-        <div className="relative mb-8 flex flex-col items-center">
-          <div className="relative mb-2">
-            <span className="text-red-500 font-serif italic text-3xl absolute -left-28 -top-6 -rotate-6">Why Flover?</span>
-          </div>
-          <h2 className="text-6xl md:text-[92px] font-black tracking-tighter leading-[0.9] text-black px-10">
-            Level up your game and join
+      <div className="mt-auto w-full flex flex-col items-center text-center pointer-events-none px-6">
+        <div className="relative mb-6 flex flex-col items-center">
+          <span className="text-zinc-400 font-serif italic text-lg md:text-2xl mb-4">
+            Curating Distinction
+          </span>
+          <h2 className="text-4xl md:text-[84px] font-serif italic font-black tracking-tighter leading-[1] text-zinc-900">
+            Defining the standard of
           </h2>
         </div>
-        <div className="flex flex-col gap-2">
-            <h2 className="text-6xl md:text-[92px] font-black tracking-tighter leading-[0.9] text-black">
-                a community of creatives
+        <div className="flex flex-col gap-1">
+            <h2 className="text-4xl md:text-[84px] font-serif italic font-black tracking-tighter leading-[1] text-zinc-900">
+                Aesthetic Excellence.
             </h2>
-            <h2 className="text-6xl md:text-[92px] font-black tracking-tighter leading-[0.9] text-black/15">
-                who love building great websites.
+            <h2 className="text-xl md:text-[32px] font-black tracking-[0.15em] leading-[1.2] text-zinc-300 uppercase mt-4 mb-10 md:mb-0">
+                Global Talent Representation
             </h2>
         </div>
       </div>

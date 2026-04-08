@@ -24,6 +24,9 @@ export default function Home() {
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
+  window.onbeforeunload = function () {
+    window.scrollTo(0, 0);
+  };
   }, []);
 
   const onDone = () => {

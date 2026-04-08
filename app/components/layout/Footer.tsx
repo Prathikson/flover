@@ -25,17 +25,6 @@ export default function Footer() {
       </div>
 
       <div className="max-w-[1440px] w-full mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-20 mb-32">
-          {["Sitemap", "Contact", "Offices", "Social"].map((title, i) => (
-            <div key={title}>
-              <p className="text-[10px] tracking-[0.4em] uppercase text-white/20 mb-8 font-bold">{title}</p>
-              <ul className="space-y-4">
-                <li><a href="#" onMouseEnter={() => sounds.hover()} className="text-white/40 hover:text-white transition-colors text-sm font-light">Link {i}</a></li>
-                <li><a href="#" onMouseEnter={() => sounds.hover()} className="text-white/40 hover:text-white transition-colors text-sm font-light">Perspective</a></li>
-              </ul>
-            </div>
-          ))}
-        </div>
 
         <div className="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[10px] uppercase tracking-widest text-white/20">© {new Date().getFullYear()} {siteConfig.nameDisplay} Management</p>

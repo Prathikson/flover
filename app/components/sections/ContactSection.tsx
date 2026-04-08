@@ -29,7 +29,7 @@ export default function ContactSection() {
           <input type="text" placeholder="Full Name" className="w-full bg-transparent border-b border-black/10 py-6 outline-none focus:border-black transition-colors font-light" />
           <input type="email" placeholder="Email Address" className="w-full bg-transparent border-b border-black/10 py-6 outline-none focus:border-black transition-colors font-light" />
           <textarea placeholder="Tell us about your project..." rows={4} className="w-full bg-transparent border-b border-black/10 py-6 outline-none focus:border-black transition-colors font-light resize-none" />
-          <button type="submit" onMouseEnter={() => sounds.hover()} className="w-full py-6 bg-ink text-white uppercase tracking-widest text-[10px] font-bold hover:bg-accent transition-colors">
+          <button type="submit" onMouseEnter={() => sounds.hover()} className="w-full py-6 bg-ink text-white uppercase tracking-widest text-[10px] font-bold hover:bg-amber-500 transition-colors">
             {submitted ? "Message Sent" : "Send Inquiry"}
           </button>
         </form>
