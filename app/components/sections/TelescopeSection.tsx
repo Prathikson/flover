@@ -159,30 +159,12 @@ export default function TelescopeSection() {
           <div className="mt-12 overflow-hidden">
             <div className="w-20 h-[2px] bg-amber-500 mx-auto" />
             <span className="block mt-4 text-[10px] tracking-[0.6em] text-white/60 font-bold uppercase">
-                {siteConfig.nameDisplay} Collection 2025
+                {siteConfig.nameDisplay} Collection 2026
             </span>
           </div>
         </div>
       </div>
 
-      {/* CHROME DECOR (Avatars) */}
-      <div className="absolute bottom-10 left-10 z-40 hidden md:flex items-center gap-6">
-        <div className="flex -space-x-4">
-            {[1,2,3].map(n => (
-                <div key={n} className="relative w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-gray-200">
-                    <Image 
-                      src={`/images/men1.webp`} 
-                      alt="User" 
-                      fill 
-                      sizes="40px"
-                    />
-                </div>
-            ))}
-        </div>
-        <p className="text-white text-[10px] font-bold tracking-widest uppercase opacity-80">
-            Join the movement
-        </p>
-      </div>
 
     </section>
   );

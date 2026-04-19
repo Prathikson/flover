@@ -147,9 +147,6 @@ export default function FloverUltimateSection() {
             <h2 className="text-4xl md:text-[84px] font-serif italic font-black tracking-tighter leading-[1] text-zinc-900">
                 Aesthetic Excellence.
             </h2>
-            <h2 className="text-xl md:text-[32px] font-black tracking-[0.15em] leading-[1.2] text-zinc-300 uppercase mt-4 mb-10 md:mb-0">
-                Global Talent Representation
-            </h2>
         </div>
       </div>
     </section>

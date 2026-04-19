@@ -10,18 +10,18 @@ if (typeof window !== "undefined") {
 }
 
 const RAIN_IMAGES = [
-  { url: "/images/models2.webp", radius: "200px" },
-  { url: "/images/men1.webp", radius: "15px" },
-  { url: "/images/genz.webp", radius: "100px" },
-  { url: "/images/asian.webp", radius: "200px" },
-  { url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800", radius: "15px" },
-  { url: "/images/purple.webp", radius: "150px" },
-  { url: "/images/brru.webp", radius: "15px" },
-  { url: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=800&q=80", radius: "200px" },
-  { url: "/images/models2.webp", radius: "80px" },
-  { url: "/images/group.webp", radius: "15px" },
-  { url: "/images/men3.webp", radius: "180px" },
-  { url: "/images/blonde.webp", radius: "40px" },
+  { url: "/images/models2.webp", radius: "0px" },
+  { url: "/images/men1.webp", radius: "0px" },
+  { url: "/images/genz.webp", radius: "0px" },
+  { url: "/images/asian.webp", radius: "0px" },
+  { url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800", radius: "0px" },
+  { url: "/images/purple.webp", radius: "0px" },
+  { url: "/images/brru.webp", radius: "0px" },
+  { url: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=800&q=80", radius: "0px" },
+  { url: "/images/models2.webp", radius: "0px" },
+  { url: "/images/group.webp", radius: "0px" },
+  { url: "/images/men3.webp", radius: "0px" },
+  { url: "/images/blonde.webp", radius: "0px" },
 ];
 
 // --- Optimized Rain Image Helper ---
